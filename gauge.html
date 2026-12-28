@@ -45,6 +45,54 @@
   #problem .cs-collage.stack .pcol{flex-direction:column;gap:38px;}
   #problem .paper-fig{margin:0;}
   #problem .paper-fig img{display:block;width:100% !important;height:auto;border-radius:6px;}
+
+  /* The Math: a spreadsheet-style estimate table. Sized by its container, not
+     the viewport, because the rail leaves a narrow column just above 900px.
+     Under 580px of room the source note tucks under its task: same data, half the scroll. */
+  #math .mt-wrap{container-type:inline-size;margin:34px 0 0;}
+  #math .mt{width:100%;border-collapse:collapse;font-family:var(--f-body);font-size:0.85rem;
+    line-height:1.55;font-weight:300;color:var(--text-light);font-variant-numeric:tabular-nums;}
+  #math .mt caption{text-align:left;text-wrap:balance;padding:0 0 12px;font-family:var(--f-sub);font-size:0.9rem;
+    font-weight:500;line-height:1.45;color:var(--text-dark);letter-spacing:-0.01em;}
+  #math .mt th,#math .mt td{border:1px solid var(--divider);padding:12px 14px;text-align:left;
+    vertical-align:top;text-wrap:pretty;}
+  #math .mt thead th{background:var(--bg-warm);font-family:var(--font-mono);font-size:0.62rem;font-weight:500;
+    letter-spacing:.1em;text-transform:uppercase;vertical-align:bottom;color:var(--text-light);}
+  #math .mt tbody th{font-weight:400;color:var(--text-dark);}
+  #math .mt .mt-t{text-align:right;white-space:nowrap;color:var(--text-dark);}
+  #math .mt thead .mt-t{color:var(--text-light);}
+  #math .mt tbody .mt-t{font-weight:400;}
+  #math .mt tfoot th,#math .mt tfoot td{background:var(--bg-warm);border-top:2px solid var(--text-dark);
+    font-size:0.95rem;font-weight:600;color:var(--text-dark);}
+  #math .mt-who{width:12%;} #math .mt-what{width:32%;} #math .mt-n{width:11%;}
+  #math p.mt-note{font-size:0.8rem;margin:12px 0 30px;}
+  @container (max-width:580px){
+    #math .mt,#math .mt caption,#math .mt thead,#math .mt tbody,#math .mt tfoot{display:block;}
+    #math .mt thead,#math .mt tbody,#math .mt tfoot{border:1px solid var(--divider);}
+    #math .mt tbody,#math .mt tfoot{border-top:0;}
+    #math .mt tr{display:grid;grid-template-columns:minmax(0,1fr) 42px 42px;column-gap:12px;
+      grid-template-areas:"who paper gauge" "what paper gauge" "src src src";
+      padding:11px 14px 12px;position:relative;}
+    #math .mt tbody tr + tr{border-top:1px solid var(--divider);}
+    #math .mt th,#math .mt td{border:0;padding:0;}
+    #math .mt tr>:nth-child(1){grid-area:who;} #math .mt tr>:nth-child(2){grid-area:what;}
+    #math .mt tr>:nth-child(3){grid-area:paper;} #math .mt tr>:nth-child(4){grid-area:gauge;}
+    #math .mt tr>:nth-child(5){grid-area:src;}
+    #math .mt tbody td:first-child{font-family:var(--font-mono);font-size:0.62rem;font-weight:500;
+      letter-spacing:.1em;text-transform:uppercase;}
+    #math .mt tbody th{font-size:0.88rem;line-height:1.4;}
+    #math .mt tbody .mt-t{align-self:center;font-size:0.95rem;}
+    #math .mt tbody td:last-child{font-size:0.76rem;line-height:1.45;margin-top:4px;}
+    #math .mt thead tr{background:var(--bg-warm);padding-top:9px;padding-bottom:9px;grid-template-areas:"what paper gauge";}
+    #math .mt thead th:first-child,#math .mt thead th:last-child{position:absolute;width:1px;height:1px;
+      overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+    #math .mt .mt-who,#math .mt .mt-what,#math .mt .mt-n{width:auto;}
+    #math .mt tfoot tr{background:var(--bg-warm);border-top:2px solid var(--text-dark);
+      grid-template-areas:"who paper gauge" "src src src";}
+    #math .mt tfoot tr>:nth-child(2){grid-area:paper;} #math .mt tfoot tr>:nth-child(3){grid-area:gauge;}
+    #math .mt tfoot tr>:nth-child(4){grid-area:src;margin-top:2px;}
+    #math .mt tfoot th,#math .mt tfoot td{background:none;border:0;}
+  }
 </style>
 <style id="a11y-utils">
 /* Accessibility utilities. Added 2026-09-09 in the audit pass.
@@ -130,6 +178,7 @@
         <a href="#firstpass">Passes</a>
         <a href="#solution">Solution</a>
         <a href="#testing">Testing</a>
+        <a href="#math">The Math</a>
         <a href="#build">How This Was Built</a>
         <a href="#learnings">Learnings</a>
       </nav>
@@ -378,12 +427,81 @@
       <!-- ---------- TESTING ---------- -->
       <section class="csr-sec" id="testing" data-csr-section>
         <div class="csr-eyebrow">Testing</div>
-        <h2 class="csr-display">100% unassisted task completion, and what testers liked most was having one place for work travel.</h2>
-        <p><strong>Submission without struggle.</strong> Drivers and administrators reached a 100% unassisted task completion rate on the final prototype.</p>
+        <h2 class="csr-display">What testers liked most was having one place for work travel.</h2>
         <p><strong>QR scan equals instant confidence.</strong> Auto-filling vehicle details removed the friction point users complained about most, and it changed their posture toward the whole app.</p>
         <p><strong>More than a report.</strong> Testers liked that Gauge stopped being just a form. It became one place for their work travel: they could request a car, look up vehicle details on their own, check the status of a report, and edit it after sending. Paper couldn't do any of that. They also appreciated how much of the process now ran itself.</p>
       </section>
 
+      <!-- ---------- THE MATH ---------- -->
+      <section class="csr-sec" id="math" data-csr-section>
+        <div class="csr-eyebrow">The Math</div>
+        <h2 class="csr-display">Projected to cut handling time by about a third</h2>
+        <p>Gauge never launched, so this is my estimate, not a measured result. I timed myself filling out both versions, then estimated the rest from doing the admin job. Times are the average for one vehicle report.</p>
+
+        <div class="mt-wrap">
+          <table class="mt" role="table">
+            <caption>My estimate for one vehicle report, paper and Gauge</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col" class="mt-who">Who</th>
+                <th role="columnheader" scope="col" class="mt-what">What they do</th>
+                <th role="columnheader" scope="col" class="mt-t mt-n">Paper</th>
+                <th role="columnheader" scope="col" class="mt-t mt-n">Gauge</th>
+                <th role="columnheader" scope="col">Where the number comes from</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <td role="cell">Driver</td>
+                <th role="rowheader" scope="row">Fills out the report</th>
+                <td role="cell" class="mt-t">0:50</td>
+                <td role="cell" class="mt-t">0:40</td>
+                <td role="cell">Timed. Gauge includes the safety check</td>
+              </tr>
+              <tr role="row">
+                <td role="cell">Driver</td>
+                <th role="rowheader" scope="row">Goes back to the car for a missed reading or a forgotten form</th>
+                <td role="cell" class="mt-t">1:30</td>
+                <td role="cell" class="mt-t">0:45</td>
+                <td role="cell">3 in 10 reports, 5 min each. Assumes Gauge prevents half</td>
+              </tr>
+              <tr role="row">
+                <td role="cell">Admin</td>
+                <th role="rowheader" scope="row">Opens the accounting system</th>
+                <td role="cell" class="mt-t">0:30</td>
+                <td role="cell" class="mt-t">0:03</td>
+                <td role="cell">Paper: once per report. Gauge: once&nbsp;per&nbsp;10</td>
+              </tr>
+              <tr role="row">
+                <td role="cell">Admin</td>
+                <th role="rowheader" scope="row">Reads the report and types it in</th>
+                <td role="cell" class="mt-t">1:30</td>
+                <td role="cell" class="mt-t">1:30</td>
+                <td role="cell">Estimated. Assumes no change</td>
+              </tr>
+              <tr role="row">
+                <td role="cell">Admin</td>
+                <th role="rowheader" scope="row">Tracks down the driver to fix missing or unclear&nbsp;information</th>
+                <td role="cell" class="mt-t">1:00</td>
+                <td role="cell" class="mt-t">0:30</td>
+                <td role="cell">2 in 10 reports, 5 min each. Assumes Gauge prevents half</td>
+              </tr>
+            </tbody>
+            <tfoot role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row" colspan="2">Total per report</th>
+                <td role="cell" class="mt-t">5:20</td>
+                <td role="cell" class="mt-t">3:28</td>
+                <td role="cell">1:52 less, or 35%</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="mt-note">Times are minutes and seconds.</p>
+
+        <p>Across 100 reports, I estimate about 6 staff hours instead of 9. <strong>At 100 reports a week, those 3 hours would add up to about 160 hours a year, or four work&nbsp;weeks.</strong></p>
+        <p>My biggest assumption is that Gauge would prevent half of those trips and follow-ups. If it only prevented a quarter, it would still save about 23%. Filling out the form was never the slow part. About half the time went to walking back to the car and tracking people down, so that&rsquo;s what I&rsquo;d measure first in a pilot.</p>
+      </section>
 
       <!-- ---------- HOW THIS WAS BUILT ---------- -->
       <section class="csr-sec" id="build" data-csr-section>
